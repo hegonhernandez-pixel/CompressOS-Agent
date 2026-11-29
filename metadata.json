@@ -1,0 +1,6 @@
+{
+  "name": "Compresso Voice",
+  "description": "Asistente de voz residente y control remoto WiFi local (puerto 8899) para YouTube y Facebook con pantalla bloqueada, soporte Vosk/Android Speech y asistente Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

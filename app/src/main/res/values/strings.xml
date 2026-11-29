@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Compresso Voice</string>
+    <string name="notification_channel_name">Asistente de voz residente</string>
+    <string name="notification_channel_description">Mantiene la escucha continua de comandos de voz incluso con la pantalla apagada.</string>
+    <string name="notification_title_listening">Escuchando comandos (es-MX)</string>
+    <string name="notification_title_paused">Escucha en pausa</string>
+    <string name="notification_title_reconnecting">Reconectando red WiFi...</string>
+    <string name="notification_action_pause">Pausar</string>
+    <string name="notification_action_resume">Reactivar</string>
+    <string name="notification_action_stop">Detener</string>
+    <string name="cd_hero_banner">Ilustración de ondas acústicas y control remoto WiFi</string>
+    <string name="cd_mic_toggle">Activar o detener asistente de voz</string>
+    <string name="cd_remote_button">Botón de control remoto</string>
+</resources>

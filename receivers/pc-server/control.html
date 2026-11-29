@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compresso Voice Remote · Puerto 8899</title>
+  <style>
+    :root {
+      --bg: #0b111a;
+      --card: #141e2b;
+      --btn: #1e2d3f;
+      --accent: #00e5ff;
+      --danger: #ff5a5f;
+      --text: #eaf2f8;
+      --muted: #9eb3c7;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #293b52;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    h1 { margin: 0 0 4px 0; font-size: 1.25rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      min-height: 52px;
+      border: 1px solid #2f435d;
+      border-radius: 14px;
+      background: var(--btn);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: #003b46; border-color: var(--accent); color: #a8f5ff; }
+    button.danger { background: #4a181d; border-color: var(--danger); color: #ffd9db; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    input, select {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid #2f435d;
+      background: #0e1621;
+      color: var(--text);
+      padding: 0 12px;
+    }
+    #status { font-family: monospace; color: var(--accent); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Compresso Voice Remote</h1>
+      <p class="sub">Control local WiFi (GET / POST) en puerto 8899</p>
+      <div class="row">
+        <select id="platform">
+          <option value="auto">Auto (YouTube / Facebook)</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook</option>
+        </select>
+        <input id="token" type="password" placeholder="Token opcional" />
+      </div>
+      <p id="status">Listo</p>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <button onclick="sendCmd('previous')">Anterior</button>
+        <button class="primary" onclick="sendCmd('next')">Siguiente</button>
+        <button onclick="sendCmd('play')">Reproducir</button>
+        <button onclick="sendCmd('pause')">Pausar</button>
+        <button onclick="sendCmd('volume_down')">Bajar volumen</button>
+        <button onclick="sendCmd('volume_up')">Subir volumen</button>
+        <button class="danger" onclick="sendCmd('mute')">Silencio</button>
+        <button onclick="sendCmd('fullscreen')">Pantalla completa</button>
+        <button onclick="sendCmd('next_playlist')">Siguiente lista</button>
+        <button onclick="sendCmd('browser_back')">Atrás navegador</button>
+      </div>
+      <div class="row">
+        <input id="query" type="text" placeholder="Buscar en navegador..." />
+        <button class="primary" style="flex:0 0 110px" onclick="searchCmd()">Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function sendCmd(cmd, query = '') {
+      const platform = document.getElementById('platform').value;
+      const token = document.getElementById('token').value.trim();
+      const status = document.getElementById('status');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      try {
+        const res = await fetch('/command', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ command: cmd, platform, query, token })
+        });
+        const data = await res.json();
+        status.textContent = res.ok ? `OK: ${cmd} (${data.detail || 'ejecutado'})` : `Error ${res.status}: ${data.error}`;
+      } catch (e) {
+        status.textContent = 'Error de conexión: ' + e.message;
+      }
+    }
+
+    function searchCmd() {
+      const q = document.getElementById('query').value.trim();
+      if (q) sendCmd('search', q);
+    }
+  </script>
+</body>
+</html>
