@@ -64,11 +64,9 @@ android {
     buildConfig = true
   }
   testOptions {
-    unitTests {
-      isIncludeAndroidResources = true
-      all {
-        systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
-      }
+    unitTests.isIncludeAndroidResources = true
+    unitTests.all {
+      it.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
     }
   }
   dependenciesInfo {
